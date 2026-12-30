@@ -1,0 +1,282 @@
+/* =====================================================================
+   Controle de palms: aparência da página
+   As cores ficam em variáveis; light-dark(claro, escuro) escolhe o valor
+   conforme o tema do computador.
+   ===================================================================== */
+
+:root {
+  color-scheme: light dark;
+  --fundo: light-dark(#e7e4df, #171513);
+  --texto: light-dark(#141210, #f1ede7);
+  --painel: light-dark(#ffffff, #24211e);
+  --texto-discreto: light-dark(#5d574f, #b3aba0);
+  --borda: light-dark(#cfc9c0, #3d3833);
+  --alerta: light-dark(#b8301a, #c8432a);
+  --faixa: light-dark(#141210, #000000);
+  --linha-cinza: light-dark(#a9a9a9, #5c5852);
+}
+
+/* ---------- Base ---------- */
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 16px/1.45 "Schibsted Grotesk", system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+h1 { margin: 0; font-size: 34px; line-height: 1.05; }
+h2 { margin: 0; font-size: 20px; }
+h3 { margin: 0; font-size: 17px; }
+p, form { margin: 0; }
+
+button,
+input,
+select {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  background: var(--painel);
+  color: inherit;
+  font: inherit;
+}
+
+button { cursor: pointer; font-weight: 700; }
+
+button.principal {
+  border-color: var(--texto);
+  background: var(--texto);
+  color: var(--fundo);
+}
+
+button.texto {
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--texto-discreto);
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+:focus-visible { outline: 3px solid var(--alerta); outline-offset: 2px; }
+
+[hidden] { display: none !important; }
+
+/* ---------- Peças reutilizadas ---------- */
+
+.pagina { max-width: 1000px; margin: auto; padding: 0 16px; }
+.linha { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.discreto { color: var(--texto-discreto); font-size: 14px; }
+.espaco-acima { margin-top: 12px; }
+.espaco-abaixo { margin-bottom: 12px; }
+
+/* ---------- Topo ---------- */
+
+.topo { padding: 24px 0 16px; }
+
+.topo-conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ---------- Faixa de avisos: preta quando está em dia, vermelha com pendência ---------- */
+
+.faixa-avisos { padding: 18px 0; background: var(--faixa); color: #ffffff; }
+.faixa-avisos.pendente { background: var(--alerta); }
+.faixa-avisos strong { display: block; font-size: 22px; line-height: 1.2; }
+.faixa-avisos .linha { margin-top: 12px; }
+.faixa-avisos button { border: 0; background: #ffffff; color: #141210; }
+
+/* ---------- Totais do dia ---------- */
+
+.totais {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 20px 0;
+  border-bottom: 2px solid var(--texto);
+}
+
+.totais div { padding: 0 8px 12px 0; }
+.totais b { display: block; font-size: 44px; line-height: 1; }
+.total-destaque b { color: var(--alerta); }
+
+/* ---------- Marcação em lote e busca ---------- */
+
+.ferramentas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.ferramentas label,
+.campos label { display: block; margin-bottom: 4px; font-size: 14px; }
+
+.ferramentas .linha { flex-wrap: nowrap; }
+.ferramentas input { flex: 1; width: 100%; }
+
+/* ---------- Lista de vendedores ---------- */
+
+.grupo { margin: 0 0 28px; }
+.grupo h2 { margin-bottom: 8px; }
+
+.vendedor {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  gap: 4px 10px;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--borda);
+  background: var(--painel);
+}
+
+.vendedor > b { font-size: 18px; }
+.vendedor-nome { font-weight: 700; }
+.vendedor input { width: 124px; padding: 0 6px; }
+
+.vendedor-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* Vendedor que já tem palm no dia: precisa de mais espaço para os botões */
+.vendedor.com-palm {
+  grid-template-columns: 52px minmax(0, 2fr) minmax(0, 5fr);
+  align-items: start;
+}
+
+/* Preparo atrasado */
+.vendedor.atrasado { box-shadow: inset 0 0 0 2px var(--alerta); }
+
+.palm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.palm-ordem { margin-right: auto; font-weight: 700; }
+
+@media (max-width: 560px) {
+  .vendedor.com-palm { grid-template-columns: 52px minmax(0, 1fr); }
+  .vendedor.com-palm .vendedor-acoes { grid-column: 1 / -1; }
+}
+
+/* ---------- Seções que abrem e fecham ---------- */
+
+details { padding: 4px 0 16px; border-top: 2px solid var(--texto); }
+summary { padding: 12px 0; cursor: pointer; font-size: 18px; font-weight: 700; }
+
+.campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 12px;
+}
+
+.campos input:not([type="checkbox"]),
+.campos select { width: 100%; }
+
+.campos .marcar { display: flex; gap: 8px; align-items: center; min-height: 44px; margin: 0; }
+.marcar input { width: 22px; min-height: 22px; }
+
+/* Linha com informação à esquerda e botão à direita (ausências e cobrança) */
+.cartao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  border-bottom: 1px solid var(--borda);
+  background: var(--painel);
+}
+
+/* ---------- Relatório ---------- */
+
+.relatorio-dia {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--borda);
+}
+
+.relatorio-dia button { flex: none; }
+
+#relatorio table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--painel);
+  font-size: 14px;
+}
+
+/* Folha do dia: duas metades lado a lado, uma sob a outra no celular */
+.folha {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  align-items: start;
+  margin-top: 10px;
+}
+
+.folha table { font-weight: 700; }
+
+.folha th,
+.folha td {
+  padding: 4px;
+  border: 1px solid var(--texto);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.folha .linha-cinza td { background: var(--linha-cinza); }
+.folha .obrigatorio { font-style: italic; text-decoration: underline; text-underline-offset: 3px; }
+.folha .bolinha { font-size: 18px; line-height: 1.2; }
+
+/* Tabela com os horários, abaixo da folha */
+.horarios { padding: 0; border: 0; }
+.horarios summary { font-size: 15px; font-weight: 500; }
+
+.horarios th,
+.horarios td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--borda);
+  text-align: left;
+  vertical-align: top;
+}
+
+.horarios .pendente { color: var(--alerta); font-weight: 700; }
+
+/* ---------- Mensagem rápida no rodapé ---------- */
+
+.mensagem {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  max-width: 460px;
+  margin: auto;
+  padding: 14px;
+  border: 1px solid #ffffff;
+  border-radius: 6px;
+  background: #141210;
+  color: #ffffff;
+}

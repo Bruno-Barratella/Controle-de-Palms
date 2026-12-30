@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Controle de palms</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <!-- ============ Título e escolha do dia ============ -->
+  <header class="topo">
+    <div class="pagina topo-conteudo">
+      <div>
+        <h1>Palms do dia</h1>
+        <p id="data-por-extenso" class="discreto"></p>
+      </div>
+      <div class="linha">
+        <button id="dia-anterior" type="button" aria-label="Dia anterior">‹</button>
+        <input id="dia-escolhido" type="date" aria-label="Escolher dia">
+        <button id="dia-seguinte" type="button" aria-label="Próximo dia">›</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ Faixa de avisos (js/alertas.js) ============ -->
+  <section id="faixa-avisos" class="faixa-avisos" aria-live="polite">
+    <div class="pagina">
+      <strong id="aviso-principal">Carregando…</strong>
+      <p id="aviso-detalhe"></p>
+      <div class="linha">
+        <button id="botao-conferi-ftp" type="button">Conferi o FTP agora</button>
+        <button id="botao-som" type="button">Ligar som dos avisos</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="pagina">
+
+    <!-- ============ Totais do dia ============ -->
+    <div class="totais">
+      <div class="total-destaque"><b id="total-preparar">–</b>palms para preparar</div>
+      <div><b id="total-pendentes">–</b>obrigatórios pendentes</div>
+      <div><b id="total-preparados">–</b>palms preparados</div>
+    </div>
+
+    <!-- ============ Marcação em lote, busca e lista (js/lista.js) ============ -->
+    <div class="ferramentas">
+      <form id="form-lote">
+        <label for="numeros-lote">Baixou vários? Digite os números</label>
+        <div class="linha">
+          <input id="numeros-lote" placeholder="Ex.: 1, 4, 29" autocomplete="off">
+          <button class="principal">Baixei</button>
+        </div>
+      </form>
+      <div>
+        <label for="busca">Buscar vendedor</label>
+        <input id="busca" type="search" placeholder="Nome ou número" autocomplete="off">
+      </div>
+    </div>
+    <div id="lista-vendedores"></div>
+
+    <!-- ============ Relatório (js/relatorio-tela.js) ============ -->
+    <details id="secao-relatorio">
+      <summary>Relatório de baixados e preparados</summary>
+      <div id="periodos-prontos" class="linha espaco-abaixo">
+        <button type="button" data-periodo="hoje">Hoje</button>
+        <button type="button" data-periodo="semana">Esta semana</button>
+        <button type="button" data-periodo="mes">Este mês</button>
+      </div>
+      <div class="campos">
+        <div><label for="relatorio-de">De</label><input id="relatorio-de" type="date"></div>
+        <div><label for="relatorio-ate">Até</label><input id="relatorio-ate" type="date"></div>
+      </div>
+      <div class="linha">
+        <button id="botao-ver-relatorio" type="button" class="principal">Ver relatório</button>
+        <button id="botao-baixar-planilha" type="button" hidden>Baixar planilha</button>
+        <button id="botao-todos-os-dias" type="button" class="texto" hidden></button>
+      </div>
+      <div id="relatorio" aria-live="polite"></div>
+    </details>
+
+    <!-- ============ Férias e ausências (js/ausencias.js) ============ -->
+    <details id="secao-ausencias">
+      <summary>Férias e ausências</summary>
+      <p class="discreto espaco-abaixo">Nos dias lançados, o vendedor não é cobrado e aparece como ausente no relatório.</p>
+      <form id="form-ausencia">
+        <div class="campos">
+          <div><label for="ausencia-vendedor">Vendedor</label><select id="ausencia-vendedor"></select></div>
+          <div><label for="ausencia-motivo">Motivo</label><select id="ausencia-motivo"></select></div>
+          <div><label for="ausencia-de">Primeiro dia</label><input id="ausencia-de" type="date"></div>
+          <div><label for="ausencia-ate">Último dia</label><input id="ausencia-ate" type="date"></div>
+        </div>
+        <button class="principal">Salvar ausência</button>
+      </form>
+      <div id="lista-ausencias" class="espaco-acima"></div>
+    </details>
+
+    <!-- ============ Cobrança (js/cobranca.js) ============ -->
+    <details>
+      <summary>Cobrar supervisores</summary>
+      <p class="discreto">Obrigatórios que ainda não enviaram, ou que só enviaram palm vazio, no dia mostrado.</p>
+      <div id="lista-cobranca"></div>
+    </details>
+
+    <!-- ============ Horários dos avisos (js/cadastro.js) ============ -->
+    <details>
+      <summary>Horários dos avisos</summary>
+      <div class="campos">
+        <div><label for="horario-intervaloFtp">Lembrar do FTP a cada (min)</label><input id="horario-intervaloFtp" type="number" min="5" max="240" required></div>
+        <div><label for="horario-prazoPreparo">Cobrar preparo após (min)</label><input id="horario-prazoPreparo" type="number" min="1" max="240" required></div>
+        <div><label for="horario-inicio">Início dos avisos</label><input id="horario-inicio" type="time" required></div>
+        <div><label for="horario-fim">Conferência final</label><input id="horario-fim" type="time" required></div>
+      </div>
+      <p class="discreto">Os avisos só tocam com esta página aberta e o som ligado.</p>
+    </details>
+
+    <!-- ============ Cadastro de vendedores (js/cadastro.js) ============ -->
+    <details>
+      <summary>Cadastro de vendedores</summary>
+      <form id="form-vendedor">
+        <div class="campos">
+          <div><label for="vendedor-numero">Número</label><input id="vendedor-numero" type="number" min="1" max="999" required></div>
+          <div><label for="vendedor-nome">Nome</label><input id="vendedor-nome" maxlength="60" required></div>
+          <div><label for="vendedor-letra">Letra (B = linha cinza)</label><input id="vendedor-letra" maxlength="2"></div>
+          <div><label for="vendedor-supervisor">Supervisor</label><input id="vendedor-supervisor" list="supervisores" maxlength="60"><datalist id="supervisores"></datalist></div>
+          <div><label for="vendedor-telefone">Telefone do supervisor</label><input id="vendedor-telefone" maxlength="20"></div>
+          <label class="marcar"><input id="vendedor-obrigatorio" type="checkbox"> Envia todo dia</label>
+        </div>
+        <div class="linha">
+          <button class="principal">Salvar vendedor</button>
+          <button id="botao-excluir-vendedor" type="button">Excluir este número</button>
+        </div>
+      </form>
+      <p class="discreto espaco-acima espaco-abaixo">Toque em um vendedor para editar.</p>
+      <div id="vendedores-cadastrados" class="linha"></div>
+    </details>
+
+    <!-- ============ Cópia de segurança (js/copia-seguranca.js) ============ -->
+    <details>
+      <summary>Cópia de segurança</summary>
+      <p id="situacao-copia" class="discreto"></p>
+      <div class="linha espaco-acima espaco-abaixo">
+        <button id="botao-baixar-copia" type="button" class="principal">Baixar cópia</button>
+        <button id="botao-restaurar-copia" type="button">Restaurar cópia</button>
+        <input id="arquivo-copia" type="file" accept=".json" hidden>
+      </div>
+      <p class="discreto">Os registros ficam só neste navegador, neste computador. Limpar os dados de navegação apaga tudo, por isso baixe uma cópia toda semana. Restaurar substitui o que está aqui.</p>
+    </details>
+  </main>
+
+  <!-- Mensagem rápida que aparece no rodapé (mostrarMensagem, em js/utilidades.js) -->
+  <div id="mensagem" class="mensagem" role="status" hidden></div>
+
+  <!--
+    A ordem importa: cada arquivo usa funções dos anteriores.
+    São scripts comuns, e não módulos (type="module"), porque o navegador
+    bloqueia módulos quando a página é aberta com dois cliques (file://).
+  -->
+  <script src="js/configuracao.js"></script>
+  <script src="js/utilidades.js"></script>
+  <script src="js/armazenamento.js"></script>
+  <script src="js/regras.js"></script>
+  <script src="js/estado.js"></script>
+  <script src="js/alertas.js"></script>
+  <script src="js/lista.js"></script>
+  <script src="js/ausencias.js"></script>
+  <script src="js/cobranca.js"></script>
+  <script src="js/cadastro.js"></script>
+  <script src="js/relatorio-dados.js"></script>
+  <script src="js/zip.js"></script>
+  <script src="js/planilha.js"></script>
+  <script src="js/relatorio-tela.js"></script>
+  <script src="js/copia-seguranca.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
